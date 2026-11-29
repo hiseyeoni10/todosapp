@@ -1,0 +1,15 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>검색</title><link rel="stylesheet" href="/tokyo.css"></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="logo"><span>도쿄 로컬노트<small>TOKYO LOCAL NOTE</small></span></a></header>
+<main>
+<h2 class="sec-title">"<%= q %>" 검색 결과 <%= places.length %>건</h2>
+<% if (places.length === 0) { %><p class="muted">검색 결과가 없습니다.</p><% } %>
+<div class="pcards">
+<% places.forEach(p => { %>
+  <a class="pcard" href="/places/<%= p.id %>">
+    <div class="pimg" <% if (p.image_url) { %>style="background-image:url('<%= p.image_url %>')"<% } %>></div>
+    <div class="pbody"><span class="tag"><%= p.category %></span><strong><%= p.name %></strong>
+    <div class="muted"><%= p.area_name %> · ★<%= p.rating %></div></div>
+  </a>
+<% }) %>
+</div>
+</main></body></html>

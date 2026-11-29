@@ -1,0 +1,21 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>도쿄 로컬노트</title><link rel="stylesheet" href="/tokyo.css"></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="logo"><span>도쿄 로컬노트<small>TOKYO LOCAL NOTE</small></span></a></header>
+<div class="hero main">
+  <h1>12월, 도쿄에서 가고 싶은 곳</h1>
+  <p>하라주쿠 · 긴자 · 시부야 · 이케부쿠로</p>
+  <form class="searchbox" action="/search" method="get">
+    <input name="q" placeholder="장소 이름이나 설명으로 검색" required>
+    <button>검색</button>
+  </form>
+</div>
+<main>
+<h2 class="sec-title">지역으로 찾기</h2>
+<div class="acards">
+<% areas.forEach((a, i) => { %>
+  <a class="acard" href="/areas/<%= a.id %>">
+    <div class="thumb g<%= (i % 4) + 1 %>" <% if (a.image_url) { %>style="background-image:url('<%= a.image_url %>')"<% } %>></div>
+    <div class="info"><h3><%= a.name %><span class="cnt"><%= a.place_count %></span></h3><div class="muted"><%= a.description %></div></div>
+  </a>
+<% }) %>
+</div>
+</main></body></html>

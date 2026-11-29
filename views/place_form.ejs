@@ -1,0 +1,19 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= title %></title><link rel="stylesheet" href="/tokyo.css"></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="logo"><span>도쿄 로컬노트<small>TOKYO LOCAL NOTE</small></span></a></header>
+<main>
+<h1><%= title %></h1>
+<form method="post" action="<%= action %>">
+  <label>지역</label>
+  <select name="area_id"><% areas.forEach(a => { %><option value="<%= a.id %>" <%= String(a.id)===String(areaId)?'selected':'' %>><%= a.name %></option><% }) %></select>
+  <label>이름</label><input name="name" required value="<%= place.name || '' %>">
+  <label>분류</label>
+  <select name="category"><% categories.forEach(c => { %><option <%= place.category===c?'selected':'' %>><%= c %></option><% }) %></select>
+  <label>소개</label><textarea name="description" rows="4"><%= place.description || '' %></textarea>
+  <div class="row">
+    <div><label>평점(1~5)</label><input type="number" name="rating" min="1" max="5" value="<%= place.rating || 3 %>"></div>
+    <div><label>가격대</label><input name="price_range" value="<%= place.price_range || '' %>" placeholder="예: 1000~2000엔"></div>
+  </div>
+  <label>구글맵 링크</label><input name="map_url" value="<%= place.map_url || '' %>">
+  <button class="btn">저장</button> <a class="btn gray" href="javascript:history.back()">취소</a>
+</form>
+</main></body></html>

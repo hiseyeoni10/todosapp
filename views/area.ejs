@@ -1,0 +1,29 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= area.name %></title><link rel="stylesheet" href="/tokyo.css"></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="logo"><span>도쿄 로컬노트<small>TOKYO LOCAL NOTE</small></span></a></header>
+<div class="hero" style="height:220px;<% if (area.image_url) { %>background-image:url('<%= area.image_url %>')<% } %>">
+  <h1><%= area.name %></h1><p><%= area.description %></p>
+</div>
+<main>
+<form method="get" class="row">
+  <input name="q" value="<%= q %>" placeholder="이름·설명 검색">
+  <select name="sort"><option value="new" <%= sort==='new'?'selected':'' %>>최신순</option><option value="rating" <%= sort==='rating'?'selected':'' %>>평점순</option></select>
+  <input type="hidden" name="category" value="<%= category %>">
+  <button class="btn">검색</button>
+</form>
+<p class="filters">
+<% ["all","맛집","관광지","카페","쇼핑"].forEach(c => { %>
+  <a class="<%= category===c?'on':'' %>" href="/areas/<%= area.id %>?category=<%= encodeURIComponent(c) %>&q=<%= encodeURIComponent(q) %>&sort=<%= sort %>"><%= c==='all'?'전체':c %></a>
+<% }) %>
+<a class="btn" href="/places/new?area_id=<%= area.id %>">+ 장소 등록</a>
+</p>
+<% if (places.length === 0) { %><p class="muted">등록된 장소가 없습니다.</p><% } %>
+<div class="pcards">
+<% places.forEach(p => { %>
+  <a class="pcard" href="/places/<%= p.id %>">
+    <div class="pimg" <% if (p.image_url) { %>style="background-image:url('<%= p.image_url %>')"<% } %>></div>
+    <div class="pbody"><span class="tag"><%= p.category %></span><strong><%= p.name %></strong>
+    <div class="muted">★<%= p.rating %> <%= p.visited ? '· 가봤어요' : '' %></div></div>
+  </a>
+<% }) %>
+</div>
+</main></body></html>

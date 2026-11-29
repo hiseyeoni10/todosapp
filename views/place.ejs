@@ -1,0 +1,35 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title><%= place.name %></title><link rel="stylesheet" href="/tokyo.css"></head><body>
+<header><a class="brand" href="/"><img src="/logo.svg" alt="logo"><span>도쿄 로컬노트<small>TOKYO LOCAL NOTE</small></span></a></header>
+<main>
+<p><a href="/areas/<%= place.area_id %>">← <%= place.area_name %></a></p>
+<% if (place.image_url) { %><div class="pimg" style="height:240px;border-radius:12px;background-image:url('<%= place.image_url %>')"></div><% } %>
+<h1><%= place.name %></h1>
+<p><span class="tag"><%= place.category %></span> ★<%= place.rating %> <% if (place.price_range) { %>· <%= place.price_range %><% } %> <%= place.visited ? '· 가봤어요' : '' %></p>
+<p><%= place.description || '소개가 없습니다.' %></p>
+<% if (place.map_url) { %><p><a class="btn" href="<%= place.map_url %>" target="_blank" rel="noopener">지도 보기</a></p><% } %>
+<form method="post" action="/places/<%= place.id %>/visited" style="display:inline"><button class="btn gray"><%= place.visited ? '가봤어요 취소' : '가봤어요 체크' %></button></form>
+<a class="btn" href="/places/<%= place.id %>/edit">수정</a>
+<form method="post" action="/places/<%= place.id %>/delete" style="display:inline" onsubmit="return confirm('삭제할까요?')"><button class="btn red">삭제</button></form>
+
+<h2 class="sec-title">후기 <%= reviews.length %>개
+<% if (reviews.length > 0) { %><span class="muted">평균 ★<%= (reviews.reduce((s, r) => s + r.rating, 0) / reviews.length).toFixed(1) %></span><% } %></h2>
+
+<form method="post" action="/reviews" class="rform">
+  <input type="hidden" name="place_id" value="<%= place.id %>">
+  <div class="row">
+    <input name="nickname" placeholder="닉네임" maxlength="50" required>
+    <select name="rating"><option value="5">★5</option><option value="4">★4</option><option value="3">★3</option><option value="2">★2</option><option value="1">★1</option></select>
+  </div>
+  <textarea name="content" rows="3" placeholder="이곳은 어땠나요?" required></textarea>
+  <button class="btn">후기 남기기</button>
+</form>
+
+<% if (reviews.length === 0) { %><p class="muted">아직 후기가 없습니다. 첫 후기를 남겨 보세요.</p><% } %>
+<% reviews.forEach(r => { %>
+  <div class="review">
+    <div><strong><%= r.nickname %></strong> <span class="muted">★<%= r.rating %> · <%= new Date(r.created_at).toLocaleDateString('ko-KR') %></span></div>
+    <p><%= r.content %></p>
+    <form method="post" action="/reviews/<%= r.id %>/delete" onsubmit="return confirm('후기를 삭제할까요?')"><button class="btn red" style="padding:4px 10px;font-size:12px">삭제</button></form>
+  </div>
+<% }) %>
+</main></body></html>

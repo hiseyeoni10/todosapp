@@ -12,7 +12,12 @@ app.set("view engine", "ejs");
 app.use(express.urlencoded({ extended: true })); // 폼 데이터 처리
 app.use(express.static(path.join(__dirname, "public"))); // 정적 파일
 
-app.get("/", (req, res) => res.redirect("/todos"));
+const areasRouter = require("./routes/areas");
+const placesRouter = require("./routes/places");
+app.use("/", areasRouter);
+app.use("/", require("./routes/search"));
+app.use("/places", placesRouter);
+app.use("/reviews", require("./routes/reviews"));
 
 // /todos로 시작하는 요청은 모두 routes/todos.js가 처리
 app.use("/todos", todosRouter);
